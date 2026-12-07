@@ -1,0 +1,23 @@
+# Code owners: each person reviews changes in their own module.
+# Replace the placeholders with real GitHub usernames once the repo is created.
+#
+# kamazhay  -> GITHUB_USER_KAMAZHAY
+# ospanov   -> GITHUB_USER_OSPANOV
+# sekenova  -> GITHUB_USER_SEKENOVA
+
+/notebooks/kamazhay/              # GITHUB_USER_KAMAZHAY
+/notebooks/ospanov/               # GITHUB_USER_OSPANOV
+/notebooks/sekenova/              # GITHUB_USER_SEKENOVA
+
+/src/glucoplan/body_response/     # GITHUB_USER_KAMAZHAY
+/src/glucoplan/screening/         # GITHUB_USER_OSPANOV
+/src/glucoplan/weight_forecast/   # GITHUB_USER_OSPANOV
+/src/glucoplan/food_budget/       # GITHUB_USER_SEKENOVA
+/src/glucoplan/optimizer/        # GITHUB_USER_SEKENOVA
+
+# Shared: at least one other teammate reviews
+/README.md
+/requirements.txt
+/src/glucoplan/api/
+/docs/
+/tests/

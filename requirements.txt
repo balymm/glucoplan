@@ -1,0 +1,17 @@
+pandas
+numpy
+scipy
+scikit-learn
+xgboost
+shap
+pulp
+sentence-transformers
+rapidfuzz
+fastapi
+uvicorn
+joblib
+matplotlib
+seaborn
+requests
+beautifulsoup4
+pytest
