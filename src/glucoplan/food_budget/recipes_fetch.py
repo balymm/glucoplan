@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import time
 from pathlib import Path
 
@@ -56,6 +57,23 @@ def recipe_url(rid: str) -> str:
     return f"{BASE_URL}/recipes/recipe.php?rid={rid}"
 
 
+CHARSET_RE = re.compile(rb"charset=[\"']?([A-Za-z0-9_-]+)", re.IGNORECASE)
+
+
+def decode_page(content: bytes) -> str:
+    """Decode page bytes. russianfood.com sends windows-1251 (cp1251).
+
+    The charset is read from the first 4 KB of the page (the <meta> tag), and
+    falls back to cp1251, not UTF-8, because the site is Russian.
+    """
+    match = CHARSET_RE.search(content[:4096])
+    charset = match.group(1).decode("ascii") if match else "cp1251"
+    try:
+        return content.decode(charset)
+    except (UnicodeDecodeError, LookupError):
+        return content.decode("cp1251", errors="replace")
+
+
 def get_html(session: requests.Session, url: str) -> str | None:
     """GET a page. Return None for 404. Retry 429 and 5xx with a growing wait."""
     for attempt in range(1, MAX_RETRIES + 1):
@@ -66,8 +84,7 @@ def get_html(session: requests.Session, url: str) -> str | None:
             time.sleep(10 * attempt)
             continue
         response.raise_for_status()
-        response.encoding = "utf-8"
-        return response.text
+        return decode_page(response.content)
     raise RuntimeError(f"gave up after {MAX_RETRIES} tries: {url}")
 
 

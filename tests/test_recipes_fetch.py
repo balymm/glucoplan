@@ -36,3 +36,24 @@ def test_collect_list_stops_when_a_page_repeats_known_recipes():
 def test_list_url_first_page_has_no_page_parameter():
     assert list_url(1) == "https://www.russianfood.com/recipes/bytype/?fid=130"
     assert list_url(2) == "https://www.russianfood.com/recipes/bytype/?fid=130&page=2"
+
+
+def test_decode_page_uses_meta_charset_windows_1251():
+    from glucoplan.food_budget.recipes_fetch import decode_page
+
+    html = '<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1251"></head><h3>Бешбармак</h3></html>'
+    content = html.encode("cp1251")
+    assert "Бешбармак" in decode_page(content)
+
+
+def test_decode_page_defaults_to_cp1251_without_charset():
+    from glucoplan.food_budget.recipes_fetch import decode_page
+
+    assert decode_page("Баурсаки".encode("cp1251")) == "Баурсаки"
+
+
+def test_decode_page_reads_utf8_when_declared():
+    from glucoplan.food_budget.recipes_fetch import decode_page
+
+    content = '<meta charset="utf-8"><h3>Сорпа</h3>'.encode("utf-8")
+    assert "Сорпа" in decode_page(content)
