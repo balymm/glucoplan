@@ -1,0 +1,35 @@
+# Task tracker
+
+Naming: branch `w<week>t<n>-<short-name>`, commit prefix `[W<week>-T<n>]`.
+Status: `todo`, `in progress`, `done`, `blocked`.
+
+## Week 1
+
+| Task | Title | Owner | Status | Commits / PRs | Notes |
+|---|---|---|---|---|---|
+| W1-T1 | Wolt scraper (Wolt Market, Shevchenko, Almaty) | Sekenova Balym | done (category.id check pending) | `[W1-T1] Add Wolt Market scraper...` | 2026-12-09 full run over slugs 1–300: 2465 products from 132 kept categories; 62 excluded by name; 106 empty slugs; 0 duplicates. Outputs: raw JSON per page, flat CSV (27 columns, incl. discounts and EAN), and a daily JSON with a category summary. Price checked on 2026-12-09: item 49f6b8a519da459bd9ade8dd (Авокадо Израиль, 180 g) shows 995 KZT on the site, same as CSV. Still to check: that category.id is stable on the next day. |
+| W1-T2 | Recipe base (100–150 recipes with grams) | Sekenova Balym | todo | | Start with plov, manty, lagman |
+| W1-T3 | Hand-label ingredient ↔ product pairs (~200 total, ~70 each) | All three | todo | | Shared evaluation set for M6 |
+| W1-T4 | M6 baseline (fuzzy match, Accuracy@1 and @5) | Sekenova Balym | todo | | Depends on W1-T1 and W1-T3 |
+| W1-T5 | Start M3 reproduction on CGMacros | Kospan Kamazhay | todo | | Baseline r ≈ 0.64 |
+| W1-T6 | Start M1 baseline on NHANES (CDC score vs. Logistic Regression) | Ospanov Dayan | todo | | |
+| W1-T7 | Download NHANES, CGMacros, BIG IDEAs, USDA | All three | todo | | Raw data goes to `data/raw/`, never committed |
+
+## Week 2
+
+| Task | Title | Owner | Status | Notes |
+|---|---|---|---|---|
+| W2-T1 | Optimizer v1 (PuLP) | Sekenova Balym | todo | Needs M3 and M6 outputs |
+| W2-T2 | External test of M3 on BIG IDEAs | Kospan Kamazhay | todo | |
+| W2-T3 | Weight forecast and feedback loop | Ospanov Dayan | todo | |
+| W2-T4 | FastAPI + Docker | Shared | todo | |
+| W2-T5 | Stretch: M5 recommender | Sekenova Balym | todo | Only if MVP is done |
+| W2-T6 | Stretch: M7 photo → carbs | Sekenova Balym | todo | Only if MVP is done |
+
+## Week 3
+
+| Task | Title | Owner | Status | Notes |
+|---|---|---|---|---|
+| W3-T1 | Evaluation RQ1–RQ4 | Shared | todo | |
+| W3-T2 | Report and slides | Kospan Kamazhay (report), all (slides) | todo | |
+| W3-T3 | Demo rehearsal | All three | todo | |
