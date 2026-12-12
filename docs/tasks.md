@@ -7,7 +7,7 @@ Status: `todo`, `in progress`, `done`, `blocked`.
 
 | Task | Title | Owner | Status | Commits / PRs | Notes |
 |---|---|---|---|---|---|
-| W1-T1 | Wolt scraper (Wolt Market, Shevchenko, Almaty) | Sekenova Balym | done (category.id check pending) | `[W1-T1] Add Wolt Market scraper...` | 2026-12-09 full run over slugs 1–300: 2465 products from 132 kept categories; 62 excluded by name; 106 empty slugs; 0 duplicates. Outputs: raw JSON per page, flat CSV (27 columns, incl. discounts and EAN), and a daily JSON with a category summary. Price checked on 2026-12-09: item 49f6b8a519da459bd9ade8dd (Авокадо Израиль, 180 g) shows 995 KZT on the site, same as CSV. Still to check: that category.id is stable on the next day. |
+| W1-T1 | Wolt scraper (Wolt Market, Shevchenko, Almaty) | Sekenova Balym | done | `[W1-T1] Add Wolt Market scraper...` | 2026-12-09 full run over slugs 1–300: 2465 products from 132 kept categories; 62 excluded by name; 106 empty slugs; 0 duplicates. Outputs: raw JSON per page, flat CSV (27 columns, incl. discounts and EAN), and a daily JSON with a category summary. Price checked on 2026-12-09: item 49f6b8a519da459bd9ade8dd (Авокадо Израиль, 180 g) shows 995 KZT on the site, same as CSV. category.id checked on 2026-12-12: stable by name (98 of 98 names on both days). «Скидки» added to exclusions on 12 Dec; see `docs/wolt-api.md`. |
 | W1-T2 | Recipe base (100–150 recipes with grams) | Sekenova Balym | todo | | Start with plov, manty, lagman |
 | W1-T3 | Hand-label ingredient ↔ product pairs (~200 total, ~70 each) | All three | todo | | Shared evaluation set for M6 |
 | W1-T4 | M6 baseline (fuzzy match, Accuracy@1 and @5) | Sekenova Balym | todo | | Depends on W1-T1 and W1-T3 |

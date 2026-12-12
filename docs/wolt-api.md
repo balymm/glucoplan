@@ -38,9 +38,9 @@ Consequences:
 
 ## Exclusions
 
-Categories are dropped by their exact name (`EXCLUDED_CATEGORY_NAMES` in the scraper). 62 names in total:
+Categories are dropped by their exact name (`EXCLUDED_CATEGORY_NAMES` in the scraper). 63 names in total:
 
-- **Service lists:** «Скидки дня», «Новое». Their items also appear in their own categories, so they are dropped to avoid counting items twice.
+- **Service lists:** «Скидки дня», «Скидки», «Новое». Their items also appear in their own categories, so they are dropped to avoid counting items twice. «Скидки» (without «дня») first appeared on 12 Dec 2026 at 18 slugs.
 - **Alcohol:** beer, wine, spirits (18 names). Non-alcoholic beer and wine are kept.
 - **Household and personal care:** cleaning, paper, laundry, cosmetics, hygiene, stationery, batteries (about 35 names).
 - **Baby non-food:** diapers, baby soap, wipes, pacifiers, baby laundry (5 names).
@@ -79,8 +79,15 @@ Checked on three items from the 2026-12-07 responses:
 
 The scraper divides every price by 100. Still to confirm: one item on screen against the CSV.
 
+## Check of category.id (12 Dec 2026)
+
+Page 1 of each kept category from the 9 Dec run was requested again on 12 Dec and compared with the saved raw file.
+
+- 98 category names appear on both days. All 98 have the same `category.id`, so the id is stable for a category.
+- Slugs moved: most categories sit one slug higher than on 9 Dec. For example «Яйца» was `menucategory-53` and is now `menucategory-54`. Comparing by slug finds no matches, so compare by name and id.
+- A new category «Скидки» appeared at 18 slugs on 12 Dec. It is now excluded by name, like «Скидки дня».
+
 ## Not yet verified
 
 - Whether other Almaty Wolt Market stores use the same slugs and category names.
-- Whether `category.id` stays the same for the same category over time. The scraper saves it, so the next runs will show this.
 - Terms of use for automated access in Kazakhstan (see Wolt's user terms for KZ).

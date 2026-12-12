@@ -51,6 +51,7 @@ SCAN_RANGE = range(1, 301)  # menucategory-1 … -300; empty slugs are skipped
 EXCLUDED_CATEGORY_NAMES = {
     # service lists
     "Скидки дня",
+    "Скидки",
     "Новое",
     # alcohol
     "Светлое пиво",
