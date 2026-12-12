@@ -12,7 +12,7 @@ Status: `todo`, `in progress`, `done`, `blocked`.
 | W1-T3 | Hand-label ingredient ↔ product pairs (~200 total, ~70 each) | All three | done | | Shared evaluation set for M6 |
 | W1-T4 | M6 baseline (fuzzy match, Accuracy@1 and @5) | Sekenova Balym | done | | Run 12 Dec: 210 labelled pairs (labels sheet rev 169) vs snapshot 2026-12-09 (2465 products, 71 of 105 ingredients with a label-1 product). Accuracy@1 0.718 (51/71), Accuracy@5 0.803 (57/71). Labels agreed with the team; metric not yet agreed. Depends on W1-T1 and W1-T3 |
 | W1-T5 | Start M3 reproduction on CGMacros | Kospan Kamazhay | todo | | Baseline r ≈ 0.64 |
-| W1-T6 | Start M1 baseline on NHANES (CDC score vs. Logistic Regression) | Ospanov Dayan | todo | | |
+| W1-T6 | Start M1 baseline on NHANES (CDC score vs. Logistic Regression) | Ospanov Dayan | done | `[W1-T6] Add NHANES screening baselines` | Implemented Logistic Regression and reduced CDC-inspired score; full CDC comparison remains unavailable across releases. Development OOF AP 0.517, ROC-AUC 0.722. See `notebooks/dayan/M1_STAGE4_REPORT.md`. |
 | W1-T7 | Download NHANES, CGMacros, BIG IDEAs, USDA | All three | todo | | Raw data goes to `data/raw/`, never committed |
 
 ## Week 2
