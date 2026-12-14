@@ -4,7 +4,7 @@ scipy
 scikit-learn
 xgboost
 shap
-pulp
+pulp<3
 sentence-transformers
 rapidfuzz
 fastapi
