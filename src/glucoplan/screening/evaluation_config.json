@@ -1,0 +1,20 @@
+{
+  "protocol_version": "m1-evaluation-v1",
+  "contract_version": "m1-profile-v1",
+  "random_seed": 42,
+  "test_fraction": 0.2,
+  "stratify_by": ["release", "elevated_hba1c"],
+  "development_folds": 5,
+  "inner_folds": 3,
+  "primary_metric": "average_precision",
+  "threshold_rule": {
+    "minimum_validation_recall": 0.8,
+    "objective": "maximum_specificity",
+    "tie_break": "highest_threshold"
+  },
+  "bootstrap_replicates": 1000,
+  "primary_fitting_weights": "none",
+  "primary_evaluation_weights": "none",
+  "weight_sensitivity": "release_specific_only",
+  "outlier_policy": "retain_source_verified_positive_finite_measurements"
+}
