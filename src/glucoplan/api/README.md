@@ -2,8 +2,8 @@
 
 **Owner:** shared (see `CODEOWNERS`)
 
-The FastAPI app exposes `GET /health`, `POST /weight-forecast` and `POST /plan`.
-The planned `/risk`, `/glucose-response` and `/recommend` routes are separate tasks.
+The FastAPI app exposes `GET /health`, `POST /weight-forecast`, `POST /plan` and `POST /glucose-response`.
+The planned `/risk` and `/recommend` routes are separate tasks.
 
 ## Docker configuration
 
@@ -77,3 +77,21 @@ try {
     Remove-Item Env:GLUCOPLAN_TEST_DOCKER
 }
 ```
+
+## Glucose response (M3)
+
+`POST /glucose-response` returns the predicted 2-hour glucose response (iAUC in
+mg/dL·min, or rise in mg/dL, depending on the trained model) for each meal, for one
+person. The model is read from `GLUCOPLAN_M3_MODEL` (default
+`models/m3_iauc_libre.joblib`, written by `python -m glucoplan.body_response.run`).
+Without the model file, or in an image without the ML packages (such as
+`Dockerfile.weight`), the route answers 503 and the other routes keep working.
+
+```json
+{"profile": {"age": 55, "female": true, "bmi": 31, "a1c": 6.8},
+ "meals": [{"carbs_g": 60, "protein_g": 25, "fat_g": 15, "fiber_g": 5, "meal_type": "lunch", "hour": 13}]}
+```
+
+To use M3 inside `/plan`, fill every recipe's `glucose_peak` first with
+`glucoplan.body_response.recipes.fill_glucose_peaks` (fill all recipes, not some:
+M3 values and the carbs fallback have different units).
