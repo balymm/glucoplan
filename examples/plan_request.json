@@ -1,0 +1,28 @@
+{
+  "profile": {
+    "initial_weight_kg": 80,
+    "baseline_tdee_kcal_day": 1800,
+    "age_years": 35,
+    "pregnant": false,
+    "breastfeeding": false
+  },
+  "recipes": [
+    {
+      "recipe_id": "A", "name": "Example A", "kcal": 500,
+      "protein_g": 20, "fat_g": 15, "carbs_g": 40, "cost_kzt": 100
+    },
+    {
+      "recipe_id": "B", "name": "Example B", "kcal": 600,
+      "protein_g": 20, "fat_g": 15, "carbs_g": 55, "cost_kzt": 100
+    }
+  ],
+  "targets": {
+    "days": 1, "budget_kzt": 300, "kcal_per_day": 1800,
+    "kcal_tolerance": 0, "max_uses": 3, "macro_limits": {"protein_g": [60, 60]}
+  },
+  "min_target_kcal_day": 1500,
+  "max_target_kcal_day": 2100,
+  "repeat_pattern": true,
+  "goal_weight_kg": 79.3,
+  "goal_tolerance_kg": 0.05
+}

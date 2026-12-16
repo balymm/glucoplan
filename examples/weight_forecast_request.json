@@ -1,0 +1,12 @@
+{
+  "profile": {
+    "initial_weight_kg": 80,
+    "baseline_tdee_kcal_day": 2300,
+    "age_years": 35,
+    "pregnant": false,
+    "breastfeeding": false
+  },
+  "daily_calories_kcal": [1800, 1750, 1850, 1800, 1900, 1700, 1800],
+  "repeat_pattern": true,
+  "goal_weight_kg": 77
+}

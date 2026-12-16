@@ -21,7 +21,7 @@ Status: `todo`, `in progress`, `done`, `blocked`.
 |---|---|---|---|---|
 | W2-T1 | Optimizer v1 (PuLP) | Sekenova Balym | todo | Needs M3 and M6 outputs |
 | W2-T2 | External test of M3 on BIG IDEAs | Kospan Kamazhay | todo | |
-| W2-T3 | Weight forecast and feedback loop | Ospanov Dayan | todo | |
+| W2-T3 | Weight forecast and feedback loop | Ospanov Dayan | done | [56-day projection, optimizer feedback and API checks](../src/glucoplan/weight_forecast/README.md) |
 | W2-T4 | FastAPI + Docker | Shared | todo | |
 | W2-T5 | Stretch: M5 recommender | Sekenova Balym | todo | Only if MVP is done |
 | W2-T6 | Stretch: M7 photo → carbs | Sekenova Balym | todo | Only if MVP is done |

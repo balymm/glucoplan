@@ -1,0 +1,8 @@
+FROM python:3.13-slim
+WORKDIR /app
+RUN pip install --no-cache-dir fastapi==0.165.2 uvicorn==0.56.0 pulp==2.9.0
+COPY src/glucoplan/api /app/glucoplan/api
+COPY src/glucoplan/optimizer /app/glucoplan/optimizer
+COPY src/glucoplan/weight_forecast /app/glucoplan/weight_forecast
+EXPOSE 8000
+CMD ["uvicorn", "glucoplan.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -8,6 +8,7 @@ pulp<3
 sentence-transformers
 rapidfuzz
 fastapi
+httpx
 uvicorn
 joblib
 matplotlib
