@@ -14,6 +14,7 @@
 | `features.py` | Joins the person profile, adds derived features, defines feature groups for the ablation and the features shared with BIG IDEAs |
 | `evaluate.py` | Leave-one-person-out evaluation: mean, linear (carbs only), ridge (all), XGBoost (all); ablation by feature group |
 | `model.py` | Trains the final model; `predict_response(model, meal, profile)` for the optimizer and API |
+| `recipes.py` | Hand-off to the optimizer: `fill_glucose_peaks(model, recipes, profile)` sets `Recipe.glucose_peak` for every recipe |
 | `run.py` | Runs everything from the command line |
 | `synthetic.py` | Fake data in the CGMacros layout for tests and a dry run (never report its numbers) |
 
