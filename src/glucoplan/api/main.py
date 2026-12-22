@@ -3,12 +3,14 @@ from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from .glucose import router as glucose_router
 from .weight import router as weight_router
 
 
 def create_app():
     app = FastAPI(title="GlucoPlan research API")
     app.include_router(weight_router)
+    app.include_router(glucose_router)
 
     @app.exception_handler(RequestValidationError)
     async def invalid_request(_, error):
