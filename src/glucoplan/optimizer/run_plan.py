@@ -3,7 +3,7 @@
 Run from the repo root:
     PYTHONPATH=src python -m glucoplan.optimizer.run_plan \
         --recipes data/processed/recipes_for_optimizer_2026-12-23.json \
-        --days 7 --budget 40000 --kcal 2000 --tolerance 150 --max-uses 2 \
+        --days 7 --budget 40000 --kcal 2000 --tolerance 150 --max-uses 1 \
         --time-limit 300 --out data/processed/plan_2026-12-23.json
 
 With --m3 models/m3_iauc_libre.joblib the glucose peaks come from M3 for --profile,
@@ -50,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--budget", type=float, required=True, help="total budget for all days, KZT")
     parser.add_argument("--kcal", type=float, required=True, help="kcal per day")
     parser.add_argument("--tolerance", type=float, default=50.0, help="allowed kcal deviation per day")
-    parser.add_argument("--max-uses", type=int, default=2, help="how often one recipe may appear in the plan")
+    parser.add_argument("--max-uses", type=int, default=1, help="how often one recipe may appear in the plan (1 = no repeats in the week)")
     parser.add_argument("--max-per-day", type=int, default=1, help="how often one recipe may appear in one day")
     parser.add_argument("--time-limit", type=float, default=None, help="solver limit, seconds")
     parser.add_argument("--m3", type=Path, default=None, help="trained M3 model (joblib)")
