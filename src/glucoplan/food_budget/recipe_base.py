@@ -166,6 +166,7 @@ def build_recipe(recipe: dict, source: str) -> tuple[dict | None, str]:
         "title": recipe.get("title", ""),
         "source": source,
         "source_url": recipe.get("source_url"),
+        "servings": recipe.get("servings"),
         "unresolved_share": round(share, 3),
         "ingredients": rows,
     }
