@@ -102,3 +102,26 @@ def test_missing_column_error_lists_columns(tmp_path):
     pd.DataFrame({"subject": [1], "A1c PDL (Lab)": [5.5]}).to_csv(tmp_path / "bio.csv", index=False)
     with pytest.raises(KeyError, match="Columns in file"):
         load_cgmacros(tmp_path)
+
+
+def test_big_ideas_loader(tmp_path):
+    from glucoplan.body_response.big_ideas import load_big_ideas
+
+    (tmp_path / "001").mkdir()
+    (tmp_path / "Demographics.csv").write_text("ID,Gender,HbA1c\n1,FEMALE,5.9\n")
+    rows = ["Index,Timestamp (YYYY-MM-DDThh:mm:ss),Event Type,Event Subtype,Glucose Value (mg/dL)",
+            "1,,FirstName,,"]
+    ts = pd.date_range("2020-02-14 06:00", periods=60, freq="5min")
+    for i, t in enumerate(ts):
+        g = 100 + (40 if 8 <= i <= 30 else 0)
+        rows.append(f"{i + 2},{t:%Y-%m-%d %H:%M:%S},EGV,,{g}")
+    (tmp_path / "001" / "Dexcom_001.csv").write_text("\n".join(rows) + "\n")
+    (tmp_path / "001" / "Food_Log_001.csv").write_text(
+        "date,time,time_begin,time_end,logged_food,amount,unit,searched_food,calorie,total_carb,dietary_fiber,sugar,protein,total_fat\n"
+        "2020-02-14,06:30:00,2020-02-14 06:30:00,,Oats,1,cup,Oats,300,50,5,10,10,5\n"
+        "2020-02-14,06:30:00,2020-02-14 06:30:00,,Milk,1,cup,Milk,120,12,,12,8,5\n")
+    cgm, meals, bio = load_big_ideas(tmp_path)
+    assert len(meals) == 1 and meals.loc[0, "carbs"] == 62 and meals.loc[0, "meal_type"] == "breakfast"
+    assert bio.loc[0, "subject"] == 1001 and bio.loc[0, "female"] == 1.0
+    r = compute_meal_responses(cgm, meals, sensor="dexcom")
+    assert len(r) == 1 and r.loc[0, "rise"] == pytest.approx(40)
