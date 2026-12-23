@@ -5,6 +5,9 @@ Constraints: one recipe per meal slot, daily calories within a tolerance of the
 target, daily macro limits, total cost within budget, and variety (max uses
 of one recipe over the whole plan).
 
+Solver limit: build_plan(..., time_limit_s=...) stops CBC after that many seconds.
+If the limit is hit with a plan in hand, status is "Feasible" (not proven best).
+
 Placeholders until M3 and M5 exist:
 - glucose_peak falls back to carbs_g when M3 has not given a value;
 - only recipes with accepted=True enter the plan (M5 will set this flag).
@@ -55,7 +58,7 @@ class Targets:
 
 @dataclass(frozen=True)
 class Plan:
-    status: str  # PuLP status, e.g. "Optimal" or "Infeasible"
+    status: str  # "Optimal" (proven), "Feasible" (time limit, not proven), or a PuLP status such as "Infeasible"
     days: list[dict[str, str]] | None  # one dict per day: meal -> recipe_id
     total_cost_kzt: float | None
     peak_score: float | None  # value of the objective (sum of glucose peaks)
@@ -66,7 +69,7 @@ def peak_of(recipe: Recipe) -> float:
     return recipe.glucose_peak if recipe.glucose_peak is not None else recipe.carbs_g
 
 
-def build_plan(recipes: list[Recipe], targets: Targets) -> Plan:
+def build_plan(recipes: list[Recipe], targets: Targets, time_limit_s: float | None = None) -> Plan:
     usable = [r for r in recipes if r.accepted]
     if not usable:
         raise ValueError("no accepted recipes to plan with")
@@ -100,9 +103,15 @@ def build_plan(recipes: list[Recipe], targets: Targets) -> Plan:
     for i in range(n):
         prob += pulp.lpSum(x[(d, m, i)] for d, m in slots) <= targets.max_uses
 
-    prob.solve(pulp.PULP_CBC_CMD(msg=False))
-    status = pulp.LpStatus[prob.status]
-    if status != "Optimal":
+    prob.solve(pulp.PULP_CBC_CMD(msg=False, timeLimit=time_limit_s))
+    # prob.status is 1 even when the time limit stopped CBC early, so read sol_status.
+    if prob.sol_status == pulp.LpSolutionOptimal:
+        status = "Optimal"
+    elif prob.sol_status == pulp.LpSolutionIntegerFeasible:
+        status = "Feasible"
+    else:
+        status = pulp.LpStatus[prob.status]
+    if status not in ("Optimal", "Feasible"):
         return Plan(status=status, days=None, total_cost_kzt=None, peak_score=None)
 
     chosen = [(d, m, i) for (d, m, i), var in x.items() if (var.value() or 0) > 0.5]

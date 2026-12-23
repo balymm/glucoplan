@@ -19,7 +19,7 @@ Status: `todo`, `in progress`, `done`, `blocked`.
 
 | Task | Title | Owner | Status | Notes |
 |---|---|---|---|---|
-| W2-T1 | Optimizer v1 (PuLP) | Sekenova Balym | todo | Needs M3 and M6 outputs |
+| W2-T1 | Optimizer v1 (PuLP) | Sekenova Balym | in progress | Needs M3 and M6 outputs. M6 ready: data/processed/recipes_for_optimizer_2026-12-23.json. M3 hand-off: fill_glucose_peaks |
 | W2-T2 | External test of M3 on BIG IDEAs | Kospan Kamazhay | todo | |
 | W2-T3 | Weight forecast and feedback loop | Ospanov Dayan | done | [56-day projection, optimizer feedback and API checks](../src/glucoplan/weight_forecast/README.md) |
 | W2-T4 | FastAPI + Docker | Shared | todo | |
