@@ -8,8 +8,9 @@ Inputs (all under data/processed/, git-ignored):
 Rules
 - grams of a row = mean of grams_min and grams_max; rows with no grams are skipped.
 - rows with source "to_taste" or "unresolved" are skipped (salt and spices with no amount).
-- a row heavier than MAX_ROW_G is a unit error (grams read as kilograms): the whole recipe is rejected.
-- a dish heavier than MAX_DISH_G is not one meal: rejected.
+- basis "dish": a row heavier than MAX_ROW_G, or a dish heavier than MAX_DISH_G, is rejected.
+- basis "portion": a recipe with more than MAX_PORTION_G grams per portion is rejected. A batch for
+  many portions can have a 3 kg row, so the size limit applies per portion, not per row.
 - at least MIN_SHARE of the grams need a price, and at least MIN_SHARE need nutrition data.
 - basis "portion" (default): cost and nutrition are divided by the portion count stated on the
   page. A recipe without a portion count is rejected, because its numbers cannot be put per portion.
@@ -35,6 +36,7 @@ from pathlib import Path
 MIN_SHARE = 0.8
 MAX_ROW_G = 2000.0
 MAX_DISH_G = 5000.0
+MAX_PORTION_G = 1500.0
 MIN_KCAL = 100.0
 SKIP_SOURCES = frozenset({"to_taste", "unresolved"})
 BASES = ("portion", "dish")
@@ -70,7 +72,7 @@ def build_recipes(recipe_base: list[dict], prices: dict[str, float],
     if basis not in BASES:
         raise ValueError(f"basis must be one of {BASES}, got {basis!r}")
     kept: list[dict] = []
-    rejected = {"no_servings": 0, "no_grams": 0, "row_too_heavy": 0, "dish_too_heavy": 0,
+    rejected = {"no_servings": 0, "no_grams": 0, "row_too_heavy": 0, "dish_too_heavy": 0, "portion_too_heavy": 0,
                 "price_share": 0, "nutrition_share": 0, "kcal_too_low": 0}
 
     for rec in recipe_base:
@@ -90,7 +92,7 @@ def build_recipes(recipe_base: list[dict], prices: dict[str, float],
             grams = _grams(row)
             if grams <= 0:
                 continue
-            if grams > MAX_ROW_G:
+            if basis == "dish" and grams > MAX_ROW_G:
                 too_heavy = True
             total_g += grams
             name = row["name"]
@@ -107,10 +109,12 @@ def build_recipes(recipe_base: list[dict], prices: dict[str, float],
 
         if total_g == 0:
             rejected["no_grams"] += 1
-        elif too_heavy:
+        elif basis == "dish" and too_heavy:
             rejected["row_too_heavy"] += 1
-        elif total_g > MAX_DISH_G:
+        elif basis == "dish" and total_g > MAX_DISH_G:
             rejected["dish_too_heavy"] += 1
+        elif basis == "portion" and total_g / servings > MAX_PORTION_G:
+            rejected["portion_too_heavy"] += 1
         elif priced_g / total_g < MIN_SHARE:
             rejected["price_share"] += 1
         elif nutr_g / total_g < MIN_SHARE:

@@ -50,7 +50,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--budget", type=float, required=True, help="total budget for all days, KZT")
     parser.add_argument("--kcal", type=float, required=True, help="kcal per day")
     parser.add_argument("--tolerance", type=float, default=50.0, help="allowed kcal deviation per day")
-    parser.add_argument("--max-uses", type=int, default=2, help="how often one recipe may appear")
+    parser.add_argument("--max-uses", type=int, default=2, help="how often one recipe may appear in the plan")
+    parser.add_argument("--max-per-day", type=int, default=1, help="how often one recipe may appear in one day")
     parser.add_argument("--time-limit", type=float, default=None, help="solver limit, seconds")
     parser.add_argument("--m3", type=Path, default=None, help="trained M3 model (joblib)")
     parser.add_argument("--profile", type=str, default=None, help="person profile as JSON, needed with --m3")
@@ -61,7 +62,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--m3 needs --profile")
     profile = json.loads(args.profile) if args.profile else None
     targets = Targets(days=args.days, budget_kzt=args.budget, kcal_per_day=args.kcal,
-                      kcal_tolerance=args.tolerance, max_uses=args.max_uses)
+                      kcal_tolerance=args.tolerance, max_uses=args.max_uses,
+                      max_per_day=args.max_per_day)
 
     plan, objective = run(load_recipes(args.recipes), targets, args.m3, profile, args.time_limit)
     summary = {

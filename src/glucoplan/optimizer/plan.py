@@ -3,7 +3,7 @@
 Objective: minimise the sum of glucose peaks of the chosen meals.
 Constraints: one recipe per meal slot, daily calories within a tolerance of the
 target, daily macro limits, total cost within budget, and variety (max uses
-of one recipe over the whole plan).
+of one recipe over the whole plan, and max per day).
 
 Solver limit: build_plan(..., time_limit_s=...) stops CBC after that many seconds.
 If the limit is hit with a plan in hand, status is "Feasible" (not proven best).
@@ -45,12 +45,15 @@ class Targets:
     kcal_tolerance: float = 50.0
     macro_limits: dict[str, tuple[float, float]] = field(default_factory=dict)
     max_uses: int = 2
+    max_per_day: int = 3  # 3 = one per meal, i.e. no limit; use 1 for the variety rule
 
     def __post_init__(self) -> None:
         if self.days < 1:
             raise ValueError("days must be at least 1")
         if self.max_uses < 1:
             raise ValueError("max_uses must be at least 1")
+        if self.max_per_day < 1:
+            raise ValueError("max_per_day must be at least 1")
         unknown = set(self.macro_limits) - set(MACROS)
         if unknown:
             raise ValueError(f"unknown macro limits: {sorted(unknown)}")
@@ -102,6 +105,9 @@ def build_plan(recipes: list[Recipe], targets: Targets, time_limit_s: float | No
 
     for i in range(n):
         prob += pulp.lpSum(x[(d, m, i)] for d, m in slots) <= targets.max_uses
+    for d in range(targets.days):
+        for i in range(n):
+            prob += pulp.lpSum(x[(d, m, i)] for m in range(len(MEALS))) <= targets.max_per_day
 
     prob.solve(pulp.PULP_CBC_CMD(msg=False, timeLimit=time_limit_s))
     # prob.status is 1 even when the time limit stopped CBC early, so read sol_status.

@@ -108,13 +108,33 @@ def test_recipe_with_too_much_unpriced_mass_is_rejected():
     assert rejected["price_share"] == 1
 
 
-def test_unit_error_row_rejects_the_recipe():
+def test_unit_error_row_rejects_the_recipe_on_a_dish_basis():
     rows = [row("Мука", 500000)]  # "500 кг" read as grams
     kept, rejected = build_recipes([recipe("A", rows)], prices={"Мука": 0.5},
-                                   nutrition={"Мука": FLOUR})
+                                   nutrition={"Мука": FLOUR}, basis="dish")
 
     assert kept == []
     assert rejected["row_too_heavy"] == 1
+
+
+def test_portion_basis_rejects_implausible_grams_per_portion():
+    rows = [row("Мука", 500000)]  # "500 кг" for 6 portions: about 83 kg each
+    kept, rejected = build_recipes([recipe("A", rows, servings=6)], prices={"Мука": 0.5},
+                                   nutrition={"Мука": FLOUR})
+
+    assert kept == []
+    assert rejected["portion_too_heavy"] == 1
+
+
+def test_portion_basis_keeps_a_big_batch_with_a_heavy_row():
+    rows = [row("Мука", 3000)]  # 3 kg of flour for 20 portions: 150 g each
+    kept, rejected = build_recipes([recipe("A", rows, servings=20)], prices={"Мука": 0.5},
+                                   nutrition={"Мука": FLOUR})
+
+    assert rejected["row_too_heavy"] == 0
+    assert rejected["portion_too_heavy"] == 0
+    assert len(kept) == 1
+    assert kept[0]["cost_kzt"] == pytest.approx(75.0)
 
 
 def test_dish_under_100_kcal_is_rejected():
