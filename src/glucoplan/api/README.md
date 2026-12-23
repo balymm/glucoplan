@@ -9,10 +9,13 @@ The planned `/risk` and `/recommend` routes are separate tasks.
 
 From the repository root, build and start the planning API.
 
-```sh
+```powershell
 docker build -f Dockerfile.weight -t glucoplan-weight .
-docker run --rm -p 127.0.0.1:18000:8000 glucoplan-weight
+docker run --rm -p 127.0.0.1:18000:8000 -v "${PWD}\models:/app/models" glucoplan-weight
 ```
+
+The M3 model file is git-ignored, so it is mounted from `models/` at run time
+rather than copied into the image. Without it, `/glucose-response` answers 503.
 
 Open [the interactive API docs](http://127.0.0.1:18000/docs).
 
@@ -84,8 +87,9 @@ try {
 mg/dL·min, or rise in mg/dL, depending on the trained model) for each meal, for one
 person. The model is read from `GLUCOPLAN_M3_MODEL` (default
 `models/m3_iauc_libre.joblib`, written by `python -m glucoplan.body_response.run`).
-Without the model file, or in an image without the ML packages (such as
-`Dockerfile.weight`), the route answers 503 and the other routes keep working.
+Without the model file the route answers 503 and the other routes keep working.
+`Dockerfile.weight` includes the ML packages, so mount `models/` into the
+container as shown in Docker configuration.
 
 ```json
 {"profile": {"age": 55, "female": true, "bmi": 31, "a1c": 6.8},

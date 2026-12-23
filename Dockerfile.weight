@@ -1,8 +1,9 @@
 FROM python:3.13-slim
 WORKDIR /app
-RUN pip install --no-cache-dir fastapi==0.165.2 uvicorn==0.56.0 pulp==2.9.0
+RUN pip install --no-cache-dir fastapi==0.165.2 uvicorn==0.56.0 pulp==2.9.0 numpy==2.2.6 pandas==2.3.3 scipy==1.15.3 scikit-learn==1.7.2 xgboost==3.2.0 joblib==1.6.0
 COPY src/glucoplan/api /app/glucoplan/api
 COPY src/glucoplan/optimizer /app/glucoplan/optimizer
 COPY src/glucoplan/weight_forecast /app/glucoplan/weight_forecast
+COPY src/glucoplan/body_response /app/glucoplan/body_response
 EXPOSE 8000
 CMD ["uvicorn", "glucoplan.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
