@@ -1,7 +1,10 @@
 """Offline tests for the list walker in recipes_fetch.py ([W1-T2])."""
 from pathlib import Path
+from types import SimpleNamespace
 
-from glucoplan.food_budget.recipes_fetch import collect_list, list_url
+import pytest
+
+from glucoplan.food_budget.recipes_fetch import SiteBlockedError, collect_list, get_html, list_url
 
 FIX = Path(__file__).parent / "fixtures"
 PAGES = {
@@ -57,3 +60,12 @@ def test_decode_page_reads_utf8_when_declared():
 
     content = '<meta charset="utf-8"><h3>Сорпа</h3>'.encode("utf-8")
     assert "Сорпа" in decode_page(content)
+
+
+def test_get_html_raises_site_blocked_on_403():
+    class BlockedSession:
+        def get(self, url, timeout):
+            return SimpleNamespace(status_code=403)
+
+    with pytest.raises(SiteBlockedError):
+        get_html(BlockedSession(), list_url(1))

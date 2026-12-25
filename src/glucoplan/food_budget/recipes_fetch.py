@@ -46,6 +46,10 @@ RAW_DIR = Path("data/raw/russianfood")
 PROCESSED_DIR = Path("data/processed")
 
 
+class SiteBlockedError(RuntimeError):
+    """The site answered 403 Forbidden: stop the run instead of sending more requests."""
+
+
 def list_url(page: int) -> str:
     # Page 1 has no page parameter. The "#rcp_list" fragment is not sent.
     if page == 1:
@@ -75,9 +79,11 @@ def decode_page(content: bytes) -> str:
 
 
 def get_html(session: requests.Session, url: str) -> str | None:
-    """GET a page. Return None for 404. Retry 429 and 5xx with a growing wait."""
+    """GET a page. Return None for 404, raise SiteBlockedError on 403, retry 429 and 5xx."""
     for attempt in range(1, MAX_RETRIES + 1):
         response = session.get(url, timeout=TIMEOUT_SECONDS)
+        if response.status_code == 403:
+            raise SiteBlockedError(f"403 Forbidden on {url}")
         if response.status_code == 404:
             return None
         if response.status_code == 429 or response.status_code >= 500:
@@ -131,6 +137,8 @@ def fetch_recipes(session: requests.Session, records: list[dict]) -> tuple[list[
                 time.sleep(DELAY_SECONDS)
             recipe = build_recipe(html, rid=rid, title=record["title"], source_url=record["source_url"])
             recipes.append(recipe)
+        except SiteBlockedError:
+            raise
         except Exception as exc:  # keep going; the error is written to the output
             errors.append({"rid": rid, "error": f"{type(exc).__name__}: {exc}"})
         print(f"[{index}/{len(records)}] rid {rid}: {record['title']}")
