@@ -69,3 +69,11 @@ The preparation step checks required columns and unique integer IDs before mergi
 `missingness.csv` reports literal missing values, not every invalid or refusal code. Populations are all merged participants, examined adults with valid sex and age, participants passing through label eligibility before measurement checks, and the final included cohort. Use exclusion flags to assess invalid/special questionnaire responses separately.
 
 `manifest.json` records package versions, pipeline and source-lock hashes, sources, output hashes, class counts, and anomaly totals. All reported class fractions are unweighted sample fractions, not population prevalence estimates.
+
+## Separate survey and diet extension
+
+The fields above continue to describe the original complete-case profile contract. The extension does not rewrite those tables or their manifest. Its field definitions, normalization, missing-value handling and practical limitations are specified in [EXTENDED_CONTRACT.md](EXTENDED_CONTRACT.md).
+
+The extension's `development_features.csv` contains only the saved development keys, labels, folds, original four inputs, and nine new raw features. `source_audit.csv` preserves the additional source values and release-specific dietary weights; these source/status/weight columns are not predictors. `development_missingness.csv` reports fractions missing in the normalized raw features before training-fold imputation. `join_audit.csv` records source matches for development participants. New raw SAS special codes are retained in the audit but mapped to missing in model-facing fields as specified by the extension contract.
+
+The comparison's OOF prediction columns are `<feature_set>__<model>`. `fold_metrics.csv` contains one row per feature set, model and outer fold. `metrics.csv` separates pooled OOF-selected cutoffs from fixed-0.5 cutoffs. `parameters.json` preserves all 75 outer-fold parameter choices. Bootstrap intervals compare feature increments on the same sampled participants. No imputed development-wide table is used to generate validation predictions.

@@ -1,0 +1,9 @@
+services:
+  m1:
+    build:
+      context: .
+      dockerfile: Dockerfile.m1
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data/processed/m1/final:/app/data/processed/m1/final:ro
