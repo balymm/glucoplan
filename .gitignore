@@ -8,6 +8,7 @@ data/processed/*
 __pycache__/
 *.pyc
 .venv/
+.venv-models/
 .env
 
 # Notebooks

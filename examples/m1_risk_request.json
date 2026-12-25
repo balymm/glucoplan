@@ -1,0 +1,22 @@
+{
+  "age_years": 45,
+  "sex_nhanes": 1,
+  "height_cm": 175.0,
+  "weight_kg": 85.0,
+  "waist_cm": 100.0,
+  "known_diabetes": false,
+  "taking_insulin": false,
+  "taking_diabetic_pills": false,
+  "pregnancy_status": "not_applicable",
+  "model_variant": "extended",
+  "hypertension_history": false,
+  "cigarette_status": "below_100_lifetime",
+  "sitting_minutes_day": 300.0,
+  "diet_recall_reliable": true,
+  "daily_kcal": 2000.0,
+  "daily_carbs_g": 240.0,
+  "daily_protein_g": 90.0,
+  "daily_fat_g": 70.0,
+  "daily_fibre_g": 25.0,
+  "daily_sugars_g": 60.0
+}

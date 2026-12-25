@@ -2,8 +2,9 @@
 
 **Owner:** shared (see `CODEOWNERS`)
 
-The FastAPI app exposes `GET /health`, `POST /weight-forecast`, `POST /plan` and `POST /glucose-response`.
-The planned `/risk` and `/recommend` routes are separate tasks.
+The FastAPI app exposes `GET /health`, `POST /weight-forecast`, `POST /plan`,
+`POST /glucose-response` and `POST /risk` (M1, only when the screening module and its packages
+are installed). The planned `/recommend` route is a separate task.
 
 ## Docker configuration
 
@@ -95,3 +96,55 @@ Without the model file, or in an image without the ML packages (such as
 To use M3 inside `/plan`, fill every recipe's `glucose_peak` first with
 `glucoplan.body_response.recipes.fill_glucose_peaks` (fill all recipes, not some:
 M3 values and the carbs fallback have different units).
+
+## Risk screening (M1)
+
+`/health` checks liveness. When the screening module is installed, `/risk`
+returns 503 if the frozen artifacts are missing or fail integrity checks.
+
+From the repository root, install final development/API tools into the Python 3.13 model environment:
+
+```powershell
+uv pip install --python .venv-models/Scripts/python.exe -r src/glucoplan/screening/requirements-final.txt
+.\.venv-models\Scripts\python.exe -m uvicorn glucoplan.api.main:app --app-dir src --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000/docs` for the request schema. In another PowerShell terminal, send the synthetic [example request](../../../examples/m1_risk_request.json):
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/risk -ContentType application/json -Body (Get-Content -Raw examples/m1_risk_request.json)
+```
+
+The example is invented and is not a nutrition recommendation or real patient record. The application does not persist request bodies or retrain models on requests.
+
+Required fields are age (20+), source-coded sex (integer 1 or 2), positive finite height/weight/waist, and explicit eligibility answers. Height is cm, weight kg, waist cm. BMI is computed identically to training and age is capped at 80. Known diabetes, reported insulin/diabetic-pill treatment, pregnancy, unresolved eligibility, invalid categories, unknown extra fields and malformed/nonfinite numbers are rejected with 422. For sex code 2, pregnancy status must be `not_pregnant`; for code 1 it must be `not_applicable`. Known prediabetes alone does not mean `known_diabetes=true`.
+
+Additional questionnaire inputs can be omitted: `hypertension_history` is boolean; `cigarette_status` is `below_100_lifetime`, `former` or `current`; sitting time is minutes/day in [0,1440). The first smoking category is fewer than 100 lifetime cigarettes, not a guarantee of never having smoked or no other tobacco use.
+
+Diet values must be all six nonnegative previous-day totals plus `diet_recall_reliable=true`; a partial or unreliable submitted set is rejected. All six can be omitted, in which case the extended model uses its saved missing-input preprocessing. Zero intake is accepted when reported reliably. Do not submit proposed-meal nutrients instead of the previous-day recall used for training.
+
+`model_variant=auto` (default) chooses compact when all nine additional fields are absent, otherwise extended. Explicit `compact` or `extended` overrides that routing. The response names the variant and calibration, lists missing/imputed inputs and range warnings, and returns the frozen threshold and probability of current HbA1c >=5.7%. Range warnings compare inputs to development ranges; they are not clinical validity limits. The positive screen is not a diagnosis or a prediction of future disease.
+
+Models load from `data/processed/m1/final/` and are verified against `freeze.json`. They are development-fit sklearn pipelines with no request-time learning. Keep artifacts local and use the model card's interpretation limits; overall recall is very different across age groups. Test data is not used by the API.
+
+### Docker for M1
+
+With Docker installed and frozen artifacts available locally:
+
+```powershell
+docker compose -f compose.m1.yaml up --build
+```
+
+The Compose service retains its original name `m1` and serves all
+routes on localhost port 8000; `/glucose-response` answers 503 there, because the image has no M3 packages. It mounts the final M1 model directory read-only.
+The image installs the pinned [screening runtime](../screening/requirements-api.txt)
+and PuLP 2.9.0 with CBC. The interactive schema is at
+[localhost:8000/docs](http://127.0.0.1:8000/docs).
+
+If this terminal cannot find `docker` after installing Docker Desktop, open a new terminal or use this session's verified Windows path:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin\docker.exe" compose -f compose.m1.yaml ps
+```
+
+Stop this local service when finished with `docker compose -f compose.m1.yaml stop`.

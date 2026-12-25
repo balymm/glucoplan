@@ -1,0 +1,6 @@
+-r requirements-models.txt
+fastapi==0.165.2
+pulp==2.9.0
+uvicorn==0.56.0
+httpx==0.29.0
+shap==0.54.1

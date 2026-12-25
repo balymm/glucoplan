@@ -1,0 +1,140 @@
+{
+  "sources": [
+    {
+      "release": "2017_march_2020",
+      "component": "BPQ",
+      "filename": "P_BPQ.xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BPQ.xpt",
+      "codebook_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_BPQ.htm",
+      "required_columns": [
+        "SEQN",
+        "BPQ020"
+      ],
+      "sha256": "88af3557dd185cee2533c94c5302b361e89a54eb50754704f35d4e8120868c02",
+      "rows": 10195,
+      "bytes": 899520,
+      "retrieved_at_utc": "2026-12-08T10:38:33.789153+00:00"
+    },
+    {
+      "release": "2017_march_2020",
+      "component": "SMQ",
+      "filename": "P_SMQ.xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_SMQ.xpt",
+      "codebook_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_SMQ.htm",
+      "required_columns": [
+        "SEQN",
+        "SMQ020",
+        "SMQ040"
+      ],
+      "sha256": "29b7f6c59ab570c042c866312f0eb4329009e85fadbda6f9427a8bf31ecb3a3f",
+      "rows": 11137,
+      "bytes": 1428560,
+      "retrieved_at_utc": "2026-12-08T10:38:33.805304+00:00"
+    },
+    {
+      "release": "2017_march_2020",
+      "component": "PAQ",
+      "filename": "P_PAQ.xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_PAQ.xpt",
+      "codebook_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_PAQ.htm",
+      "required_columns": [
+        "SEQN",
+        "PAD680"
+      ],
+      "sha256": "d0e13cebf96181949e983ab58d14c58689e801e8711d366d2b5daab3c7b9ee65",
+      "rows": 9693,
+      "bytes": 1321440,
+      "retrieved_at_utc": "2026-12-08T10:38:33.819822+00:00"
+    },
+    {
+      "release": "2017_march_2020",
+      "component": "DR1TOT",
+      "filename": "P_DR1TOT.xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DR1TOT.xpt",
+      "codebook_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DR1TOT.htm",
+      "required_columns": [
+        "SEQN",
+        "DR1DRSTZ",
+        "DR1TKCAL",
+        "DR1TCARB",
+        "DR1TPROT",
+        "DR1TTFAT",
+        "DR1TFIBE",
+        "DR1TSUGR",
+        "WTDRD1PP"
+      ],
+      "sha256": "02cf0fcb15cdef9442594747a6699c43a65fd280f0f807e82ca0b888b0d97b5e",
+      "rows": 14300,
+      "bytes": 19243440,
+      "retrieved_at_utc": "2026-12-08T10:38:34.028008+00:00"
+    },
+    {
+      "release": "2021_2023",
+      "component": "BPQ",
+      "filename": "BPQ_L.xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPQ_L.xpt",
+      "codebook_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/BPQ_L.htm",
+      "required_columns": [
+        "SEQN",
+        "BPQ020"
+      ],
+      "sha256": "0acde3af0526c375942fe0735e3bf69a0422bcbc606f98a478209d2f47baa4b5",
+      "rows": 8501,
+      "bytes": 409680,
+      "retrieved_at_utc": "2026-12-08T10:38:34.035316+00:00"
+    },
+    {
+      "release": "2021_2023",
+      "component": "SMQ",
+      "filename": "SMQ_L.xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.xpt",
+      "codebook_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/SMQ_L.htm",
+      "required_columns": [
+        "SEQN",
+        "SMQ020",
+        "SMQ040"
+      ],
+      "sha256": "abbefebfa5585b1e19c079fa14be20c113a4649318070197214b258d05b93c50",
+      "rows": 9015,
+      "bytes": 651120,
+      "retrieved_at_utc": "2026-12-08T10:38:35.191340+00:00"
+    },
+    {
+      "release": "2021_2023",
+      "component": "PAQ",
+      "filename": "PAQ_L.xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/PAQ_L.xpt",
+      "codebook_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/PAQ_L.htm",
+      "required_columns": [
+        "SEQN",
+        "PAD680"
+      ],
+      "sha256": "de34acfed4523f10f52bea06e64ed33c8db973cb38d3539eeceb2b68039248c8",
+      "rows": 8153,
+      "bytes": 409520,
+      "retrieved_at_utc": "2026-12-08T10:38:41.815510+00:00"
+    },
+    {
+      "release": "2021_2023",
+      "component": "DR1TOT",
+      "filename": "DR1TOT_L.xpt",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DR1TOT_L.xpt",
+      "codebook_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2021/DataFiles/DR1TOT_L.htm",
+      "required_columns": [
+        "SEQN",
+        "DR1DRSTZ",
+        "DR1TKCAL",
+        "DR1TCARB",
+        "DR1TPROT",
+        "DR1TTFAT",
+        "DR1TFIBE",
+        "DR1TSUGR",
+        "WTDRD1"
+      ],
+      "sha256": "73a3097aab64000f9c1d138367363ca605968b691e349981132bd6032ca6c9ef",
+      "rows": 8860,
+      "bytes": 11932080,
+      "retrieved_at_utc": "2026-12-08T10:38:44.590931+00:00"
+    }
+  ]
+}

@@ -1,3 +1,7 @@
 # Hash-locked by the M1 manifests: keep the exact line endings that were frozen.
 src/glucoplan/screening/evaluation_config.json text eol=lf
 src/glucoplan/screening/baselines.py text eol=crlf
+src/glucoplan/screening/extended_sources.json text eol=crlf
+src/glucoplan/screening/finalize_m1.py text eol=lf
+src/glucoplan/screening/risk.py text eol=lf
+src/glucoplan/screening/bootstrap_ap.py text eol=lf

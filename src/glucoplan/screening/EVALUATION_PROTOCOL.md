@@ -24,6 +24,12 @@ Rank models by mean outer-fold **average precision** (higher is better). If mode
 
 The 0.01 preference margin is a pragmatic prespecified rule, not a statistical equivalence test.
 
+Stage 5 amendment, 8 December 2026, specified before fitting the new families: compare Random Forest, XGBoost, LightGBM and CatBoost with three fixed candidate settings each, using the existing five outer/three inner folds. Extend the simplicity preference order to Logistic Regression, Random Forest, XGBoost, LightGBM, CatBoost, then SMOTENC Logistic Regression. The SMOTENC baseline is a fixed-C imbalance sensitivity experiment, not another tuned family. Keep the four existing features; no questionnaire or diet extension is included in this run.
+
+For tree models, recorded sex has exactly two integer categories. Random Forest, XGBoost and LightGBM split this binary code directly (equivalent partitions to one-hot encoding with two levels); CatBoost receives it explicitly as a categorical feature. No scaling, imputation or learned feature transformation is required for these four tree inputs. Logistic Regression retains fold-local scaling and one-hot encoding. Each search includes a class-weight setting; XGBoost's positive-class multiplier is fixed at 2 rather than estimated from validation labels.
+
+After family selection, compare its nested raw OOF probabilities with sigmoid calibration, fitted only inside outer training data. Tuning, when required, is repeated within calibration-training subsets with release/label stratification. Adopt sigmoid calibration only when OOF Brier score improves and pooled OOF average precision decreases by no more than 0.01. This development-based calibration choice is itself selection; the final reserved test set remains necessary for independent evaluation. Freeze the chosen recipe and fit it on development data in Stage 5; final test evaluation is deferred to Stage 6.
+
 ## Preprocessing and measurement handling
 
 The feature allowlist remains age, source-coded sex, BMI, and waist. Use `make_preprocessor()` from [stage3.py](stage3.py) inside an sklearn `Pipeline`: scale numeric fields for Logistic Regression and one-hot encode sex; trees can use the unscaled numeric variant. Do not fit preprocessing before CV. See [sklearn leakage guidance](https://scikit-learn.org/stable/common_pitfalls.html).
@@ -63,3 +69,9 @@ Prespecified subgroup summaries: release, source-coded sex, age groups 20-39/40-
 Use development participants only for directional release-shift checks: train the fixed selected procedure on pre-pandemic development participants and evaluate on 2021-2023 development participants, then reverse direction. Any tuning/calibration uses only the training release. Keep the pooled validation-selected threshold fixed and label this an exploratory development robustness check: that threshold and model choice have already seen both development releases. It is not an independent external test.
 
 Stage 3 EDA examines missingness and eligibility-selection effects among non-test adults, source-verified measurement extremes, predictor distributions, correlations, and release differences. Excluded adults can differ because of known diabetes and other contract rules, not only because of missingness. Do not attribute all selection differences to complete-case processing.
+
+## Approved survey and diet extension
+
+The user approved extending beyond the compact inputs on 8 December 2026. [EXTENDED_CONTRACT.md](EXTENDED_CONTRACT.md) defines a separate comparison with 4, 7 and 13 raw features, keeping the original cohort and participant folds. Missing new fields are imputed/encoded only inside inner and outer training folds; this does not change the original complete-case profile contract or its saved results.
+
+The extension retunes every model/feature-set pair under the same three-candidate budget, reports mean fold AP and paired conditional uncertainty for feature increments, and checks release and observed-diet subsets. It preserves the previous artifact and defers any new calibration, final artifact promotion and one-time final test evaluation. Dietary collection-mode/timing differences, practical input collection and nonresponse require explicit interpretation. Existing full-cohort survey weights are not repurposed to claim population-representative performance of imputed diet models.
