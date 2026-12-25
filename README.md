@@ -128,11 +128,62 @@ glucoplan/
 ## Setup
 
 ```bash
-git clone https://github.com/<ORG_OR_USER>/glucoplan.git
+git clone https://github.com/balymm/glucoplan.git
 cd glucoplan
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## How to reproduce
+
+Raw data and trained models are never committed (see `.gitignore`). Each step below downloads or expects its data in the listed folder.
+
+**1. Tests** (no data or network needed):
+
+```bash
+pytest -q          # pytest.ini adds src/ to the path; 278 tests
+```
+
+**2. M1 risk screening (NHANES)**: see `src/glucoplan/screening/README.md`.
+
+```bash
+pip install -r src/glucoplan/screening/requirements-m1.txt
+python src/glucoplan/screening/prepare_data.py --download   # -> data/raw/nhanes_m1/, data/processed/m1/
+python src/glucoplan/screening/stage3.py
+python src/glucoplan/screening/baselines.py
+```
+
+Notebooks: `notebooks/dayan/01_m1_eda.ipynb`, then `02_m1_baselines.ipynb`.
+
+**3. M3 glucose response (CGMacros, BIG IDEAs)**: see `src/glucoplan/body_response/README.md`.
+
+Download CGMacros 1.0.0 into `data/raw/cgmacros/` and BIG IDEAs 1.1.2 into `data/raw/big_ideas/` from PhysioNet, then:
+
+```bash
+PYTHONPATH=src python -m glucoplan.body_response.run --data data/raw/cgmacros   # -> models/m3_*.joblib, data/processed/m3/
+PYTHONPATH=src python -m glucoplan.body_response.external                        # external test on BIG IDEAs
+```
+
+Notebook: `notebooks/kamazhay/01_m3_cgmacros_baseline.ipynb` (Restart & Run All; under a minute on a laptop).
+
+**4. M6 matching and the weekly plan**:
+
+```bash
+PYTHONPATH=src python -m glucoplan.matching.evaluate --labels <labels.csv> --snapshot <wolt_snapshot.json>
+PYTHONPATH=src python -m glucoplan.optimizer.run_plan \
+    --recipes data/processed/recipes_for_optimizer_2026-12-23.json \
+    --budget <total_budget_kzt> --kcal 1800 --m3 models/m3_iauc_libre.joblib --profile <profile_json>
+```
+
+**5. API**:
+
+```bash
+python -m uvicorn glucoplan.api.main:app --app-dir src --port 8000
+# or
+docker build -f Dockerfile.weight -t glucoplan . && docker run -p 8000:8000 glucoplan
+```
+
+Example requests are in `examples/`. Set `GLUCOPLAN_M3_MODEL` to a `.joblib` path to enable `/glucose-response`.
 
 ## Timeline
 
@@ -163,4 +214,4 @@ Future work: type 1 diabetes and children (needs a simulator and stricter safety
 
 ## References
 
-See `docs/references.md` (to be added).
+See [docs/references.md](docs/references.md).
