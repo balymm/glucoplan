@@ -10,7 +10,12 @@ Writes to data/processed/m3/ (not committed):
     meal_responses_<sensor>.csv   one row per meal with targets and features
     results_<target>_<sensor>.csv model comparison (LOPO)
     ablation_<target>_<sensor>.csv feature-group ablation
-and saves the final model to models/m3_<target>_<sensor>.joblib (not committed).
+and saves two final models (not committed):
+    models/m3_<target>_<sensor>.joblib       plan-time model: meal + time + person features.
+                                             This is the one the optimizer and /glucose-response use,
+                                             because a planned meal has no pre-meal glucose or activity.
+    models/m3_<target>_<sensor>_full.joblib  all features, incl. the state before the meal
+                                             (best LOPO score; for analysis and the report).
 """
 from __future__ import annotations
 
@@ -60,10 +65,13 @@ def main(argv=None) -> None:
         print("\nAblation (XGBoost)\n")
         print(abl.round(3).to_string())
 
-    bundle = train_final(df, target=a.target)
-    path = Path(a.models_dir) / f"m3_{a.target}_{a.sensor}.joblib"
-    save_model(bundle, path)
-    print(f"\nFinal model saved to {path}")
+    for suffix, feature_set in [("", "meal+time+person"), ("_full", "all")]:
+        bundle = train_final(df, target=a.target, feature_set=feature_set)
+        bundle["feature_set"] = feature_set
+        bundle["sensor"] = a.sensor
+        path = Path(a.models_dir) / f"m3_{a.target}_{a.sensor}{suffix}.joblib"
+        save_model(bundle, path)
+        print(f"Final model ({feature_set}) saved to {path}")
 
 
 if __name__ == "__main__":
